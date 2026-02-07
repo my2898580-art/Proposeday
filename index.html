@@ -1,0 +1,80 @@
+!DOCTYPE html>
+color: #555;
+font-style: italic;
+}
+
+</style>
+</head>
+<body>
+
+<div class="card">
+
+<!-- PAGE 1 -->
+<div id="page1">
+<h1>Hey Cutie ❤️</h1>
+<p>Do you want a surprise?</p>
+<button class="btn" onclick="goToBaby()">Yes, absolutely 😍</button>
+<button class="btn alt" onclick="howDareYou()">No 🙈</button>
+</div>
+
+<!-- PAGE 2 -->
+<div id="page2" class="hidden">
+<h1>That's my baby 😘</h1>
+<p>There is only one correct option here.</p>
+<button class="btn" onclick="goToSurprise()">Yes, absolutely ❤️</button>
+</div>
+
+<!-- PAGE 3 -->
+<div id="page3" class="hidden">
+<h1>Paappu 💖</h1>
+<p>
+From the moment you came into my life, everything became magical.
+Every smile of yours feels like home.
+</p>
+
+<div class="photo-box">
+<img src="IMG_20251214_143906" alt="Paappu & Yazee" class="couple-photo" />
+<p class="caption">Us. My favorite story ❤️</p>
+</div>
+
+<div class="ring-box">
+<div class="ring"></div>
+</div>
+
+<h2>Will you be mine forever? 💍</h2>
+<p>Forever yours,<br><strong>Yazee ❤️</strong></p>
+</div>
+
+</div>
+
+<div class="hearts" id="hearts"></div>
+
+<script>
+function howDareYou() {
+alert('How dare you 😤 my cutie! Try again ❤️');
+}
+function goToBaby() {
+document.getElementById('page1').classList.add('hidden');
+document.getElementById('page2').classList.remove('hidden');
+}
+function goToSurprise() {
+document.getElementById('page2').classList.add('hidden');
+document.getElementById('page3').classList.remove('hidden');
+createHearts();
+}
+function createHearts() {
+const heartsContainer = document.getElementById('hearts');
+for (let i = 0; i < 35; i++) {
+const heart = document.createElement('span');
+heart.innerHTML = '❤️';
+heart.style.left = Math.random() * 100 + 'vw';
+heart.style.animationDuration = (3 + Math.random() * 4) + 's';
+heart.style.fontSize = (16 + Math.random() * 24) + 'px';
+heartsContainer.appendChild(heart);
+setTimeout(() => heart.remove(), 6000);
+}
+}
+</script>
+
+</body>
+</html>
